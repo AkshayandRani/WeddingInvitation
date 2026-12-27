@@ -26,7 +26,7 @@ section{min-height:100svh;display:flex;flex-direction:column;align-items:center;
 .fx{display:block;max-width:none;flex:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-<noscript><style>#cover,#ct,#cnt,#mute,#hero a,.fold .l,.fold .r,.fold .tag{display:none!important}body.shut{overflow:auto;height:auto}.in{opacity:1!important;transform:none!important}#pal{-webkit-mask:none!important;mask:none!important}.fold .inn>*{visibility:visible!important}#days i,#copy,.ask{display:none!important}</style></noscript></head><body class="shut">
+<noscript><style>#cover,#ct,#cnt,#mute,#hero a,.fold .l,.fold .r,.fold .tag{display:none!important}body.shut{overflow:auto;height:auto}.in{opacity:1!important;transform:none!important}#pal{-webkit-mask:none!important;mask:none!important}.fold .inn>*{visibility:visible!important}#days i,#copy,#reply,.ask{display:none!important}</style></noscript></head><body class="shut">
 
 <style>
 #cover{position:fixed;inset:0;z-index:9;background:#e6ebe3 var(--pp);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;transition:opacity 1s 2.7s,visibility 0s 3.7s}
@@ -145,10 +145,15 @@ section{min-height:100svh;display:flex;flex-direction:column;align-items:center;
 </section>
 
 <style>
-.ask{background:#ecefe8 var(--pp)}#pickup{background:var(--paper) var(--pp)}
-.ask>p{max-width:430px;color:var(--soft);font-style:italic;margin:8px 0 26px;text-wrap:balance}
-.ask form,.done{width:min(100%,460px);background:var(--paper);padding:30px 24px;text-align:left;position:relative;box-shadow:0 6px 18px #2c332e1c}
-.ask form::after,.done::after{content:"";position:absolute;inset:8px;border:1px solid var(--sage);pointer-events:none}
+#reply{background:#ecefe8 var(--pp);min-height:70svh}
+#open{display:grid;gap:14px;width:min(100%,340px)}#open button{border:1px solid var(--ink);min-height:58px;padding:10px 20px;font-size:22px;transition:background .3s,color .3s}#open button:first-child,#open button:hover{background:var(--ink);color:var(--paper)}
+dialog.ask{border:0;padding:0;margin:auto;width:min(calc(100vw - 28px),480px);max-width:none;max-height:calc(100dvh - 28px);overflow:auto;overscroll-behavior:contain;background:var(--paper) var(--pp);color:var(--ink);text-align:center;box-shadow:0 20px 60px #2c332e55}
+dialog.ask[open]{animation:card .55s cubic-bezier(.2,.7,.2,1)}@keyframes card{from{opacity:0;transform:perspective(1100px) translateY(40px) rotateX(-16deg)}}
+dialog.ask::backdrop{background:#2c332e99;animation:dim .4s}@keyframes dim{from{opacity:0}}
+dialog.ask h2{font-size:clamp(40px,11vw,50px);padding:30px 50px 0}
+.x-close{position:sticky;float:right;top:6px;margin:6px 6px -54px 0;width:48px;height:48px;z-index:3;font-size:32px;line-height:1;padding:0;background:var(--paper);border-radius:50%}
+#reply>p,.ask>p{max-width:430px;color:var(--soft);font-style:italic;margin:8px auto 26px;text-wrap:balance}.ask>p{padding:0 24px;margin-bottom:0}
+.ask form,.done{padding:24px 24px 28px;text-align:left;position:relative}
 .f{margin-bottom:18px}.f label,.ask legend{display:block;padding:0;margin-bottom:6px;font-size:20px}.f label i{color:var(--soft)}
 .f input,.f textarea,.f select{display:block;width:100%;min-height:50px;font:500 20px/1.35 Cormorant,Georgia,serif;font-variant-numeric:lining-nums;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:0;padding:10px 12px;margin:0;-webkit-appearance:none;appearance:none;text-align:left}
 .f textarea{resize:vertical}.f select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232c332e'/%3E%3C/svg%3E") no-repeat right 14px center/12px;padding-right:36px}
@@ -159,31 +164,35 @@ section{min-height:100svh;display:flex;flex-direction:column;align-items:center;
 .n{display:grid;grid-template-columns:52px 84px 52px;gap:8px}.n button{border:1px solid var(--line);background:#fff;font-size:26px;line-height:1;min-height:50px}.n input{text-align:center;padding-inline:4px}
 .send{display:block;width:100%;min-height:52px;background:var(--ink);color:var(--paper);font-size:21px;padding:10px;position:relative;z-index:1}.send:disabled{opacity:.6;cursor:default}
 .fail{color:var(--wine);font-size:18px;line-height:1.3;margin-top:12px}.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.done{text-align:center;padding:44px 28px}.done b{display:block;font:400 42px/1.15 Pinyon,cursive;color:var(--wine);margin-bottom:10px}.done button{text-decoration:underline;text-underline-offset:4px;margin-top:14px;min-height:44px;font-size:19px;position:relative;z-index:1}
+.done{text-align:center;padding:26px 28px 40px;outline:0}.done b{display:block;font:400 42px/1.15 Pinyon,cursive;color:var(--wine);margin-bottom:10px}.done button{text-decoration:underline;text-underline-offset:4px;margin-top:14px;min-height:44px;font-size:19px;position:relative;z-index:1}
 .ask [hidden]{display:none!important}
 </style>
-<section id="rsvp" class="ask">
+<section id="reply">
 <h2 class="in">Will you join us?</h2>
 <p class="in">Please let us know, so we can welcome you well.</p>
-<form class="in" novalidate>
+<div id="open" class="in"><button type="button" data-card="rsvp" aria-haspopup="dialog">RSVP</button><button type="button" data-card="pickup" aria-haspopup="dialog">Request a pickup</button></div>
+</section>
+<dialog id="rsvp" class="ask" aria-labelledby="rh"><button type="button" class="x-close" aria-label="Close">×</button>
+<h2 id="rh">Your reply</h2>
+<form novalidate>
 <fieldset class="pick"><legend>Are you coming?</legend><div class="two"><label><input type="radio" name="coming" value="yes" required><span>Yes, with joy</span></label><label><input type="radio" name="coming" value="no"><span>No, sorry</span></label></div><small class="e"></small></fieldset>
 <div class="f"><label for="rn">Your name</label><input id="rn" name="name" type="text" autocomplete="name" maxlength="80" required><small class="e"></small></div><div class="f"><label for="rp">Phone number</label><input id="rp" name="phone" type="tel" autocomplete="tel" maxlength="20" required><small class="e"></small></div>
 <div id="yes"><div class="f"><label for="ra">Your address</label><textarea id="ra" name="address" rows="2" autocomplete="street-address" maxlength="300" required></textarea><small class="e"></small></div>
 <div class="f"><label for="rc">How many of you are coming? <i>Including you</i></label><div class="n"><button type="button" data-d="-1" aria-label="One fewer">−</button><input id="rc" name="people" type="text" inputmode="numeric" maxlength="2" value="1" required><button type="button" data-d="1" aria-label="One more">+</button></div><small class="e"></small></div></div><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="send">Send RSVP</button><p class="fail" role="alert" hidden></p>
 </form><div class="done" tabindex="-1" hidden></div>
-</section>
-<section id="pickup" class="ask">
-<h2 class="in">Need a pickup?</h2>
-<p class="in">Tell us when and where you arrive, and send us your request.</p>
-<form class="in" novalidate>
+</dialog>
+<dialog id="pickup" class="ask" aria-labelledby="ph"><button type="button" class="x-close" aria-label="Close">×</button>
+<h2 id="ph">Need a pickup?</h2>
+<p>Tell us when and where you arrive, and send us your request.</p>
+<form novalidate>
 <div class="f"><label for="pn">Your name</label><input id="pn" name="name" type="text" autocomplete="name" maxlength="80" required><small class="e"></small></div><div class="f"><label for="pp">Phone number</label><input id="pp" name="phone" type="tel" autocomplete="tel" maxlength="20" required><small class="e"></small></div>
 <div class="f"><label for="pf">Pick me up from</label><select id="pf" name="place" required><option value="">Choose a place</option><option>Samastipur Railway Station</option><option>Darbhanga Airport</option><option>Patna Airport</option></select><small class="e"></small></div>
 <div class="two"><div class="f"><label for="pd">Arrival date</label><input id="pd" name="date" type="date" min="2027-01-15" max="2027-01-31" required><small class="e"></small></div><div class="f"><label for="pt">Arrival time</label><input id="pt" name="time" type="time" required><small class="e"></small></div></div>
 <div class="f"><label for="pc">How many people to pick up? <i>Including you</i></label><div class="n"><button type="button" data-d="-1" aria-label="One fewer">−</button><input id="pc" name="people" type="text" inputmode="numeric" maxlength="2" value="1" required><button type="button" data-d="1" aria-label="One more">+</button></div><small class="e"></small></div><div class="f"><label for="px">Train or flight PNR <i>(optional)</i></label><input id="px" name="pnr" type="text" autocomplete="off" autocapitalize="characters" maxlength="20"><small class="e"></small></div><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="send">Request pickup</button><p class="fail" role="alert" hidden></p>
 </form><div class="done" tabindex="-1" hidden></div>
-</section>
+</dialog>
 
 <style>
 #end{overflow:clip;color:#f6efe0;background:linear-gradient(#2b4048,#465c65 48%,#8d8288 74%,#b39a90 79%);padding:5svh 24px 0;gap:0;justify-content:space-between}
@@ -242,6 +251,12 @@ const oldCopy=v=>{const e=document.createElement('textarea');e.value=v;e.readOnl
 $('copy').onclick=async()=>{let ok=oldCopy(addr);if(!ok)try{await navigator.clipboard.writeText(addr);ok=true}catch{}
 if(ok){$('hand').hidden=true;$('copy').textContent='Address copied';setTimeout(()=>$('copy').textContent='Copy address',2200)}else hand('Press and hold the address to copy it',addr)};
 $('map').onclick=()=>{let left=false;const gone=()=>{left=true};addEventListener('blur',gone,{once:true});document.addEventListener('visibilitychange',gone,{once:true});setTimeout(()=>{if(!left&&!document.hidden)hand('Map did not open? Press and hold to copy this link, then open it in your browser',PIN)},1800)};
+/* the RSVP and pickup buttons each open a card; the phone's back button closes it */
+document.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{const c=$(b.dataset.card);if(c.open)return;c.showModal();c.scrollTop=0;document.documentElement.style.overflow='hidden';history.pushState({card:1},'')});
+document.querySelectorAll('dialog.ask').forEach(c=>{const shut=()=>c.close();c.querySelector('.x-close').onclick=shut;let down;c.onpointerdown=e=>{down=e.target==c};c.onclick=e=>{const q=c.getBoundingClientRect();if(down&&e.target==c&&(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom))shut()};
+c.onclose=()=>{document.documentElement.style.overflow='';if(history.state&&history.state.card)history.back()}});
+addEventListener('popstate',()=>document.querySelectorAll('dialog.ask[open]').forEach(c=>c.close()));
+if(history.state&&history.state.card)history.replaceState(null,'');
 /* RSVP and pickup forms: each reply is saved as a row in the family's private Google Sheet, through this Apps Script web app link */
 const SHEET='https://script.google.com/macros/s/AKfycbzGpevfuqKlaP2c8wNcFJICKTGIStczad1qnpchXOrOh2_r_mu3eN6MQHDBjeyzUhdo0w/exec';
 const wrong=(el,msg)=>{const box=el.closest('.f,.pick');box.querySelector('.e').textContent=msg;if(el.type!='radio')el.setAttribute('aria-invalid',!!msg)};
@@ -254,7 +269,6 @@ return el.required&&!v?{name:'Please enter your name',address:'Please enter your
 const newRef=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
 for(const type of ['rsvp','pickup']){
 const sec=$(type),form=sec.querySelector('form'),done=sec.querySelector('.done'),send=sec.querySelector('.send'),fail=sec.querySelector('.fail'),label=send.textContent;let ref=newRef();
-if(!SHEET){sec.hidden=true;sec.style.display='none';continue}
 const fields=()=>[...form.elements].filter(e=>e.name);
 form.oninput=e=>{if(e.target.name=='coming')$('yes').hidden=e.target.value=='no';if(e.target.name)wrongIf(e.target)};
 const wrongIf=el=>{if(el.name!='website'&&el.closest('.f,.pick').querySelector('.e').textContent)wrong(el,check(el))};
@@ -268,8 +282,8 @@ try{const r=await(await fetch(SHEET,{method:'POST',body:JSON.stringify(d),signal
 const b=document.createElement('b'),p=document.createElement('p'),a=document.createElement('button');
 b.textContent=type=='rsvp'&&d.coming=='no'?'We will miss you':'Thank you';
 p.textContent=type=='pickup'?'We have your pickup request for '+d.place+'.':d.coming=='yes'?'We have your reply, and we cannot wait to see you.':'Thank you for telling us. Your blessings are with us.';
-a.type='button';a.textContent=type=='rsvp'?'Send another reply':'Request another pickup';a.onclick=()=>{form.reset();$('yes').hidden=false;ref=newRef();done.hidden=true;form.hidden=false;form.scrollIntoView({block:'center'})};
-done.replaceChildren(b,p,a);form.hidden=true;done.hidden=false;done.focus({preventScroll:true});done.scrollIntoView({block:'center'})
+a.type='button';a.textContent=type=='rsvp'?'Send another reply':'Request another pickup';a.onclick=()=>{form.reset();$('yes').hidden=false;ref=newRef();done.hidden=true;form.hidden=false;sec.scrollTop=0};
+done.replaceChildren(b,p,a);form.hidden=true;done.hidden=false;sec.scrollTop=0;done.focus({preventScroll:true})
 }catch{fail.textContent='That did not send. Please check your internet and tap the button again.';fail.hidden=false}
 clearTimeout(t);send.disabled=false;send.textContent=label}}
 $('lamp').onclick=()=>{$('end').classList.add('lit');$('lt').innerHTML='<i>Thank you for your blessing</i>'};
